@@ -1,0 +1,30 @@
+<h1>Gerenciar Bibliotecários</h1>
+
+<div style="margin-bottom: 1rem;">
+  <%= link_to "Novo Bibliotecário", new_admin_librarian_path, style: "padding: 10px; background-color: green; color: white; text-decoration: none;" %>
+</div>
+
+<table style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr style="background-color: #f2f2f2;">
+      <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">E-mail</th>
+      <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Admin?</th>
+      <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @librarians.each do |librarian| %>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ddd;"><%= librarian.email %></td>
+        <td style="padding: 8px; border: 1px solid #ddd;"><%= librarian.admin? ? "Sim" : "Não" %></td>
+        <td style="padding: 8px; border: 1px solid #ddd;">
+          <%= link_to "Editar", edit_admin_librarian_path(librarian) %>
+
+          <% if current_librarian != librarian %>
+            | <%= button_to "Excluir", admin_librarian_path(librarian), method: :delete, form: { data: { turbo_confirm: "Tem certeza?" } } %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

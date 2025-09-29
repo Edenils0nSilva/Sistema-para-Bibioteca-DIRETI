@@ -1,0 +1,33 @@
+<h1>Relatório de Livros em Atraso</h1>
+
+<% if @overdue_loans.any? %>
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Livro</th>
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Usuário</th>
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">E-mail do Usuário</th>
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Devolução Prevista Para</th>
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Dias de Atraso</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @overdue_loans.each do |loan| %>
+        <tr style="background-color: #f8d7da;"> <%# Destaca a linha em vermelho claro %>
+          <td style="padding: 8px; border: 1px solid #ddd;"><%= loan.book.title %></td>
+          <td style="padding: 8px; border: 1px solid #ddd;"><%= loan.user.full_name %></td>
+          <td style="padding: 8px; border: 1px solid #ddd;"><%= loan.user.email %></td>
+          <td style="padding: 8px; border: 1px solid #ddd;"><%= loan.due_date.strftime("%d/%m/%Y") %></td>
+          <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">
+            <%= (Date.current - loan.due_date).to_i %> dias
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p style="color: green;">Não há nenhum livro com devolução atrasada no momento.</p>
+<% end %>
+
+<br>
+<%= link_to "Voltar ao Painel Admin", admin_root_path %>

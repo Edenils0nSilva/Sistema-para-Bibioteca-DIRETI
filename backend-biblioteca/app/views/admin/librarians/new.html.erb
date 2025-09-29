@@ -1,0 +1,42 @@
+<h1>Novo Bibliotecário</h1>
+
+<%= form_with(model: [:admin, @librarian]) do |form| %>
+
+  <%# Bloco para exibir erros de validação %>
+  <% if @librarian.errors.any? %>
+    <div style="color: red;">
+      <h2><%= pluralize(@librarian.errors.count, "erro") %> impediu a criação:</h2>
+      <ul>
+        <% @librarian.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div style="margin-bottom: 1rem;">
+    <%= form.label :email %><br>
+    <%= form.email_field :email %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <%= form.label :password, "Senha Provisória" %><br>
+    <%= form.password_field :password %>
+    <% if @minimum_password_length %>
+      <br>
+      <em>(<%= @minimum_password_length %> caracteres no mínimo)</em>
+    <% end %>
+  </div>
+  
+  <div style="margin-bottom: 1rem;">
+    <%= form.label :password_confirmation, "Confirmação da Senha Provisória" %><br>
+    <%= form.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= form.submit "Criar Bibliotecário" %>
+  </div>
+<% end %>
+
+<hr>
+<%= link_to "Voltar para a lista", admin_librarians_path %>

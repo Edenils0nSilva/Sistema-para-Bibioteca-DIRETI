@@ -1,0 +1,12 @@
+<% content_for :title, "Editando Livro" %>
+
+<h1>Editando Livro</h1>
+
+<%= render "form", book: @book %>
+
+<br>
+
+<div>
+  <%= link_to "Mostrar este livro", @book %> |
+  <%= link_to "Voltar para a lista de livros", books_path %>
+</div>

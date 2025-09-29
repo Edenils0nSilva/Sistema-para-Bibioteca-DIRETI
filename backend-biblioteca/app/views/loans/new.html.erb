@@ -1,0 +1,23 @@
+<h1>Realizar Empréstimo</h1>
+<hr>
+
+<h3>Livro: <%= @book.title %></h3>
+<p>Autor: <%= @book.author %></p>
+
+<%= form_with(model: [@book, @loan], data: { turbo: false }) do |form| %>
+
+  <div style="margin-bottom: 1rem;">
+    <%= form.label :user_id, "Selecione o Usuário da Biblioteca" %><br>
+    <%= form.collection_select :user_id, User.all, :id, :full_name, { prompt: "Selecione..." } %>
+  </div>
+  
+  <div style="margin-bottom: 1rem;">
+    <label for="user_loan_password">Senha de Empréstimo do Usuário</label><br>
+    <%= password_field_tag :user_loan_password %>
+  </div>
+
+  <div>
+    <%= form.submit "Confirmar Empréstimo" %>
+  </div>
+
+<% end %>

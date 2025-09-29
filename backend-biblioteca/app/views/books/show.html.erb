@@ -1,0 +1,47 @@
+
+<%= render @book %>
+
+<div>
+  <%= link_to "Editar este livro", edit_book_path(@book) %> |
+  <%= link_to "Voltar para a lista de livros", books_path %>
+
+  <%= button_to "Excluir este livro", @book, method: :delete %>
+</div>
+
+
+<hr>
+
+<hr>
+<hr>
+<h3>Ações</h3>
+
+<% if @book.disponivel? %>
+  <%= link_to "Realizar Empréstimo", new_book_loan_path(@book), style: "padding: 10px 15px; background-color: green; color: white; text-decoration: none; border-radius: 5px;" %>
+<% else %>
+  
+  <% current_loan = @book.loans.active.first %>
+
+  <%# --- INÍCIO DA CORREÇÃO --- %>
+  <%# A verificação "if current_loan" agora envolve TODO o bloco que depende dele %>
+  <% if current_loan %> 
+    <p style="color: #6c757d;">
+      Livro emprestado para <strong><%= current_loan.user.full_name %></strong> 
+      em <%= current_loan.loan_date.strftime('%d/%m/%Y') %>.
+      <br>
+      Devolução prevista para <%= current_loan.due_date.strftime('%d/%m/%Y') %>.
+    </p>
+
+    <%= button_to "Registrar Devolução", 
+          book_loan_path(@book, current_loan), 
+          method: :delete, 
+          style: "padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border: none; border-radius: 5px; cursor: pointer;",
+          form: { data: { turbo_confirm: 'Você tem certeza que deseja registrar a devolução deste livro?' } } %>
+  <% else %>
+    <%# Este 'else' é para um caso de borda: o livro está "emprestado" mas não achamos um empréstimo ativo. %>
+    <%# Podemos voltar o status para "disponível" para auto-corrigir o dado. %>
+    <p style="color: orange;">Ocorreu uma inconsistência de dados. O livro está marcado como emprestado, mas não foi encontrado um empréstimo ativo. Recomendamos marcar este livro como disponível novamente.</p>
+    <%# Idealmente, aqui teríamos um botão para forçar o status para "disponível". Por agora, essa mensagem ajuda. %>
+  <% end %>
+  <%# --- FIM DA CORREÇÃO --- %>
+
+<% end %>

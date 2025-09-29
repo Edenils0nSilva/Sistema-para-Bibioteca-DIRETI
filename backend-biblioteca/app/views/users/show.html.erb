@@ -1,0 +1,53 @@
+<%= render @user %>
+
+<hr>
+<h2>Histórico de Empréstimos</h2>
+
+<% if @loans.any? %>
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Livro</th>
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Data do Empréstimo</th>
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Devolução Prevista</th>
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Data da Devolução</th>
+        <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @loans.each do |loan| %>
+        <tr>
+          <td style="padding: 8px; border: 1px solid #ddd;"><%= loan.book.title %></td>
+          
+          <%# --- INÍCIO DA CORREÇÃO --- %>
+          <%# Trocamos "l" por ".strftime" para formatar a data manualmente %>
+          <td style="padding: 8px; border: 1px solid #ddd;"><%= loan.loan_date.strftime("%d/%m/%Y") %></td>
+          <td style="padding: 8px; border: 1px solid #ddd;"><%= loan.due_date.strftime("%d/%m/%Y") %></td>
+          <td style="padding: 8px; border: 1px solid #ddd;">
+            <%= loan.returned_on.present? ? loan.returned_on.strftime("%d/%m/%Y") : '---' %>
+          </td>
+          <%# --- FIM DA CORREÇÃO --- %>
+
+          <td style="padding: 8px; border: 1px solid #ddd;">
+            <% if loan.returned_on.present? %>
+              <span style="color: green;">Devolvido</span>
+            <% else %>
+              <span style="color: orange; font-weight: bold;">Emprestado</span>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>Nenhum empréstimo registrado para este usuário.</p>
+<% end %>
+
+<br>
+
+<div>
+  <%= link_to "Editar este usuário", edit_user_path(@user) %> |
+  <%= link_to "Voltar para a lista de usuários", users_path %>
+
+  <%= button_to "Excluir este usuário", @user, method: :delete %>
+</div>

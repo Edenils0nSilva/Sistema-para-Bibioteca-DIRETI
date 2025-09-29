@@ -1,0 +1,11 @@
+<% content_for :title, "Novo usuário" %>
+
+<h1>Novo usuário</h1>
+
+<%= render "form", user: @user %>
+
+<br>
+
+<div>
+  <%= link_to "Back to users", users_path %>
+</div>

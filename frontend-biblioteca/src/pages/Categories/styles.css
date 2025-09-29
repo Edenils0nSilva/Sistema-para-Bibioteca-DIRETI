@@ -1,0 +1,126 @@
+/* ======== CONTAINER PRINCIPAL ======== */
+
+
+/* ======== CABEÇALHO DA PÁGINA ("Categorias de Livros") ======== */
+
+.categories-container h2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #343a40;
+  margin: 0 0 24px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+
+/* ======== FORMULÁRIO DE NOVA CATEGORIA ======== */
+
+.category-form {
+  display: flex;
+  gap: 12px; /* Espaço entre o input e o botão */
+  margin-bottom: 30px;
+  background-color: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.category-form input {
+  flex-grow: 1; /* Ocupa o máximo de espaço */
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.category-form input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.category-form button {
+  font-weight: bold;
+  padding: 10px 18px;
+}
+
+
+/* ======== TABELA DE CATEGORIAS ======== */
+
+.categories-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Células do Cabeçalho (th) e do Corpo (td) */
+.categories-table th,
+.categories-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e9ecef;
+  color: #495057; /* <-- SOLUÇÃO: Texto escuro e visível */
+  vertical-align: middle;
+}
+
+.categories-table thead th {
+  background-color: #f8f9fa;
+  color: #6c757d;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.categories-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Input de edição na tabela */
+.categories-table input {
+  padding: 8px 12px;
+  width: 100%;
+  box-sizing: border-box; /* Garante que padding não afete a largura */
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+.categories-table input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+/* ======== BOTÕES DE AÇÃO NA TABELA ("Editar", "Salvar", etc.) ======== */
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  border: none;
+  color: white;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.action-buttons button:hover {
+  transform: translateY(-1px);
+}
+
+/* Cores específicas para cada ação */
+.btn-save    { background-color: #28a745; } /* Verde */
+.btn-save:hover   { background-color: #218838; }
+
+.btn-cancel  { background-color: #6c757d; } /* Cinza */
+.btn-cancel:hover { background-color: #5a6268; }
+
+.btn-edit    { background-color: #ffc107; color: #212529; } /* Amarelo */
+.btn-edit:hover   { background-color: #e0a800; }
+
+.btn-delete  { background-color: #dc3545; } /* Vermelho */
+.btn-delete:hover { background-color: #c82333; }

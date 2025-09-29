@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Biblioteca" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= javascript_importmap_tags %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body class="<%= content_for(:body_class) %>">
+    
+    <%# --- INÍCIO DA MUDANÇA --- %>
+    <%# Mostra o cabeçalho e as mensagens apenas SE o usuário estiver logado %>
+    <% if librarian_signed_in? %>
+      <header style="padding: 1rem; margin-bottom: 1rem; background-color: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+        <nav style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <a href="/" style="font-weight: bold; text-decoration: none; color: #333;">Biblioteca</a> | 
+            <a href="/books" style="text-decoration: none;">Livros</a> | 
+            <a href="/categories" style="text-decoration: none;">Categorias</a> |
+            <a href="/users" style="text-decoration: none;">Usuários</a>
+            <% if current_librarian.admin? %>
+              | <%= link_to "Painel Admin", admin_root_path, style: "text-decoration: none; color: purple; font-weight: bold;" %>
+            <% end %>
+          </div>
+          <div>
+            <span style="margin-right: 1rem;">Olá, <strong><%= current_librarian.email %></strong></span>
+            <%= link_to "Sair", destroy_librarian_session_path, style: "text-decoration: none; color: red;" %>
+          </div>
+        </nav>
+      </header>
+
+      <% if notice %>
+        <p style="padding: 1rem; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; margin: 0 1rem 1rem 1rem;">
+          <%= notice %>
+        </p>
+      <% end %>
+      <% if alert %>
+        <p style="padding: 1rem; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; margin: 0 1rem 1rem 1rem;">
+          <%= alert %>
+        </p>
+      <% end %>
+    <% end %>
+    <%# --- FIM DA MUDANÇA --- %>
+    
+    <main style="padding: 0 1rem;">
+      <%= yield %>
+    </main>
+  </body>
+</html>

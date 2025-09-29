@@ -1,0 +1,175 @@
+/* ======== CONTAINER PRINCIPAL ======== */
+
+.books-container {
+  padding: 24px;
+  background-color: #f8f9fa; /* Um fundo muito sutil para a área de conteúdo */
+  height: 100%;
+}
+
+
+/* ======== CABEÇALHO DA PÁGINA ("Catálogo de Livros") ======== */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  color: #343a40;
+}
+
+/* Estilo padrão para o botão "Novo Livro" no cabeçalho */
+.header button {
+  font-weight: bold;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+
+/* ======== TABELA DE LIVROS ======== */
+
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* Garante que o border-radius seja aplicado às células internas */
+}
+
+/* Células do Cabeçalho (th) e do Corpo (td) */
+.books-table th,
+.books-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e9ecef;
+  color: #495057;  /* <-- SOLUÇÃO PRINCIPAL: Texto escuro para ser visível */
+  vertical-align: middle;
+}
+
+.books-table thead th {
+  background-color: #f8f9fa;
+  color: #6c757d;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+/* Efeito zebrado para melhor legibilidade */
+.books-table tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+/* Remove a borda da última linha da tabela */
+.books-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ======== STATUS BADGES ("Disponível" / "Emprestado") ======== */
+
+.status {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.status.disponivel {
+  background-color: #d1fae5; /* Verde pastel */
+  color: #067647;          /* Verde escuro */
+}
+
+.status.emprestado {
+  background-color: #fef3c7; /* Amarelo pastel */
+  color: #92400e;          /* Marrom/Laranja escuro */
+}
+
+
+/* ======== BOTÕES DE AÇÃO NA TABELA ("Editar", "Excluir") ======== */
+
+.action-buttons {
+  display: flex;
+  gap: 8px; /* Espaço entre os botões */
+}
+
+.action-buttons button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Botão Editar */
+.action-buttons .btn-edit {
+  background-color: #28a745;
+}
+.action-buttons .btn-edit:hover {
+  background-color: #218838;
+  transform: translateY(-1px);
+}
+
+/* Botão Excluir */
+.action-buttons .btn-delete {
+  background-color: #dc3545;
+}
+.action-buttons .btn-delete:hover {
+  background-color: #c82333;
+  transform: translateY(-1px);
+}
+
+
+/* ======== MODAL DE EDIÇÃO/CRIAÇÃO ======== */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 24px 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content h3 {
+  margin: 0 0 24px 0;
+  color: #343a40;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Espaço entre os campos do formulário */
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* Estilo padrão para botões dentro do modal, caso não use App.css */
+.modal-buttons button.primary { background-color: #007bff; color: white; }
+.modal-buttons button.secondary { background-color: #e9ecef; color: #495057; }

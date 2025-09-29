@@ -1,0 +1,25 @@
+<h1>Painel Administrativo</h1>
+<hr>
+
+<h2>Convidar Novo Administrador</h2>
+<p>Para convidar um novo administrador, envie o link de cadastro abaixo. Este link é secreto e garante acesso administrativo.</p>
+
+<% 
+  token = APP_CONFIG[:admin_invitation_token]
+  invitation_url = new_librarian_registration_url(token: token)
+%>
+
+<p>
+  <strong>Link de Convite:</strong><br>
+  <input type="text" value="<%= invitation_url %>" style="width: 100%; padding: 8px;" readonly>
+</p>
+
+<hr>
+<h2>Gerenciar Contas</h2>
+<p>Crie, edite e remova contas de bibliotecários normais (não-admins).</p>
+<%= link_to "Gerenciar Bibliotecários", admin_librarians_path %>
+
+<hr>
+<h2>Relatórios</h2>
+<p>Visualize informações importantes sobre o estado da biblioteca.</p>
+<%= link_to "Ver Relatório de Atrasos", admin_overdue_loans_path %>

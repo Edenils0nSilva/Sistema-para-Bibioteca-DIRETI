@@ -1,0 +1,98 @@
+/* Define uma fonte base e um fundo para a página inteira */
+body {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f7f9; /* Fundo cinza claro profissional */
+}
+
+/* 1. O container que centraliza tudo na tela */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* 2. O formulário, que se tornará nosso "card" branco */
+.login-form {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); /* Sombra suave */
+  width: 100%;
+  max-width: 400px; /* Largura máxima do card */
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 3. O título dentro do formulário */
+.login-form h2 {
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #333;
+  font-weight: 600;
+}
+
+/* 4. Os campos de input */
+.login-form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box; /* Garante que padding não afete a largura */
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Efeito ao focar no input */
+.login-form input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* 5. O botão de "Entrar" */
+.login-form button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background-color: #007bff; /* Azul vibrante */
+  color: white;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 10px;
+}
+
+.login-form button:hover {
+  background-color: #0056b3; /* Azul mais escuro no hover */
+}
+
+/* 6. A mensagem de erro (classe ".error") */
+.login-form .error {
+  color: #d8000c;
+  background-color: #ffbaba;
+  border: 1px solid #d8000c;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* 7. O link de "Esqueceu a senha?" */
+.login-form a {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.login-form a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,74 @@
+/* EM: src/components/Layout/styles.css */
+
+.layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-color: #f8f9fa; /* Fundo geral da área de conteúdo */
+}
+
+.sidebar {
+  width: 240px; /* Largura fixa para a sidebar */
+  flex-shrink: 0; /* Impede que a sidebar encolha */
+  background-color: #212529; /* Cor escura da sua sidebar */
+  color: #dee2e6;
+  padding: 20px;
+  display: flex;
+  flex-direction: column; /* Organiza os itens da sidebar verticalmente */
+}
+
+.sidebar h3 {
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style-type: none; /* Remove as bolinhas da lista */
+  padding: 0;
+  flex-grow: 1; /* Faz a lista de links crescer para ocupar o espaço */
+}
+
+.sidebar ul li a {
+  display: block;
+  padding: 12px 15px;
+  color: #adb5bd;
+  text-decoration: none;
+  border-radius: 6px;
+  margin-bottom: 5px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar ul li a:hover {
+  background-color: #343a40;
+  color: #ffffff;
+}
+
+/* Você pode adicionar uma classe 'active' ao Link do React Router para destacar a página atual */
+.sidebar ul li a.active {
+  background-color: #007bff;
+  color: #ffffff;
+}
+
+
+.user-info {
+  border-top: 1px solid #495057;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.user-info p {
+  margin-bottom: 15px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+
+/* Área de conteúdo principal à direita */
+.content {
+  flex-grow: 1; /* ESTA É A LINHA MÁGICA: faz o conteúdo ocupar todo o resto do espaço */
+  height: 100vh; /* Ocupa a altura total da tela */
+  overflow-y: auto; /* Adiciona scroll se o conteúdo for maior que a tela */
+  padding: 24px; /* Adiciona um respiro interno */
+}

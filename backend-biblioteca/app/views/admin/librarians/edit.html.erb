@@ -1,0 +1,27 @@
+<h1>Editar Bibliotecário</h1>
+
+<%= form_with(model: [:admin, @librarian]) do |form| %>
+
+  <div style="margin-bottom: 1rem;">
+    <%= form.label :email %><br>
+    <%= form.email_field :email %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <%= form.label :password, "Nova Senha" %><br>
+    <em>(Deixe em branco para не alterar)</em><br>
+    <%= form.password_field :password %>
+  </div>
+  
+  <div style="margin-bottom: 1rem;">
+    <%= form.label :password_confirmation, "Confirmação da Nova Senha" %><br>
+    <%= form.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= form.submit "Atualizar Bibliotecário" %>
+  </div>
+<% end %>
+
+<hr>
+<%= link_to "Voltar", admin_librarians_path %>
